@@ -43,7 +43,7 @@ def client(database_url: str) -> Iterator[TestClient]:
         yield test_client
 
     with get_engine().begin() as connection:
-        connection.execute(text("TRUNCATE cards RESTART IDENTITY"))
+        connection.execute(text("TRUNCATE cards, review_log RESTART IDENTITY"))
 
 
 @dataclass

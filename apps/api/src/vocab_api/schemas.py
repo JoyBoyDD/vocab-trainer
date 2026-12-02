@@ -45,6 +45,15 @@ class ReviewIn(BaseModel):
     """0 = complete blackout ... 5 = perfect answer."""
 
 
+class StreakOut(BaseModel):
+    """Response of GET /stats/streak."""
+
+    current: int
+    """Consecutive days with at least one review (still counts yesterday's streak today)."""
+
+    reviewed_today: bool
+
+
 class ImportResult(BaseModel):
     """Response of POST /import/tsv."""
 
