@@ -1,9 +1,10 @@
 from fastapi import FastAPI
 
-from vocab_api.routers import cards
+from vocab_api.routers import cards, reviews
 
 app = FastAPI(title="vocab-trainer API")
 app.include_router(cards.router)
+app.include_router(reviews.router)
 
 
 @app.get("/health")
