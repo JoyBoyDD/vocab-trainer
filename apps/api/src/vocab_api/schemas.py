@@ -1,11 +1,11 @@
 """Shapes of the JSON accepted and returned by the API (validated by Pydantic)."""
 
 from datetime import date, datetime
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from vocab_api.sm2 import MAX_GRADE, MIN_GRADE
+from vocab_api.sm2 import MAX_GRADE, MIN_EASE_FACTOR, MIN_GRADE
 
 Word = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 NonEmptyText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -43,3 +43,39 @@ class ReviewIn(BaseModel):
 
     grade: Annotated[int, Field(ge=MIN_GRADE, le=MAX_GRADE)]
     """0 = complete blackout ... 5 = perfect answer."""
+
+
+class ImportResult(BaseModel):
+    """Response of POST /import/tsv."""
+
+    imported: int
+    skipped_duplicates: int
+
+
+class BackupCard(CardIn):
+    """A card in a backup file: content and review schedule, without the database id."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    created_at: datetime
+    due_date: date
+    repetitions: Annotated[int, Field(ge=0)]
+    interval_days: Annotated[int, Field(ge=0)]
+    ease_factor: Annotated[float, Field(ge=MIN_EASE_FACTOR)]
+
+
+class Backup(BaseModel):
+    """Body of GET /backup/export and POST /backup/restore.
+
+    The version lets a future app read old backups if the format changes.
+    """
+
+    version: Literal[1]
+    exported_at: datetime
+    cards: list[BackupCard]
+
+
+class RestoreResult(BaseModel):
+    """Response of POST /backup/restore."""
+
+    restored: int

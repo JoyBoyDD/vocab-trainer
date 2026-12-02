@@ -87,7 +87,7 @@ Each phase ends with a short written note in `docs/notes/phase-N.md` on what was
 - [x] FastAPI app with cards and review endpoints, validation, error handling
 - [x] SM-2 scheduling in the backend, with unit tests
 - [x] PostgreSQL with migrations (Alembic), database run with `docker-compose.yml`
-- [ ] Import of the sample file, backup export and import (JSON)
+- [x] Import of the sample file, backup export and import (JSON)
 - [x] API tests (unit and integration with a test database)
 - [ ] Linting, formatting and type checking (Ruff, mypy or pyright)
 - [ ] Config through environment variables, `.env.example`
