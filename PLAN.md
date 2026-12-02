@@ -76,7 +76,7 @@ Each phase ends with a short written note in `docs/` on what was learned and wha
 
 ### Phase 0: Foundations
 - [x] Create the repo, README, `.gitignore`, `.editorconfig`, `.gitattributes` (no license for now: all rights reserved by default)
-- [ ] Branch protection on `main`, pull requests only, even when working alone
+- [x] Branch protection on `main`, pull requests only, even when working alone
 - [x] Adopt Conventional Commits
 - [x] Decide the stack above and record it as [ADR 0001](docs/decisions/0001-initial-tech-stack.md)
 
