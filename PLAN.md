@@ -65,6 +65,7 @@ vocab-trainer/
   .github/workflows/
   docs/
     decisions/      # ADRs
+    notes/          # learning notes, one per phase
     runbooks/
   PLAN.md
   README.md
@@ -72,7 +73,7 @@ vocab-trainer/
 
 ## 5. Phases
 
-Each phase ends with a short written note in `docs/` on what was learned and what went wrong.
+Each phase ends with a short written note in `docs/notes/phase-N.md` on what was learned and what went wrong.
 
 ### Phase 0: Foundations
 - [x] Create the repo, README, `.gitignore`, `.editorconfig`, `.gitattributes` (no license for now: all rights reserved by default)

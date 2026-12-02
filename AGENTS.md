@@ -15,6 +15,7 @@ vocab-trainer is a hands-on DevOps / software engineering learning project. The 
 - Never commit secrets. Use `.env.example` with placeholders; real values live in a secret manager.
 - Every change that adds behavior needs a test. Run tests and linters before saying a task is done.
 - Keep the README, [PLAN.md](PLAN.md) (check boxes) and `docs/decisions/` (short ADRs) up to date.
+- At the end of each phase, add a short learning note in `docs/notes/phase-N.md` with four sections: "What I did", "What I learned", "What went wrong / surprised me", "What I would do differently". Include it in the pull request that completes the phase. See [docs/notes/phase-0.md](docs/notes/phase-0.md) for the format.
 - Flag cost risks before creating any cloud resource.
 - When something is ambiguous, ask instead of guessing.
 
