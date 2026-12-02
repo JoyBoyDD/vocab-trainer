@@ -2,7 +2,7 @@
 
 A spaced-repetition app for learning English vocabulary, built as a hands-on DevOps and software engineering learning project.
 
-**Status:** work in progress (Phase 0: foundations).
+**Status:** work in progress (Phase 1: backend and database).
 
 **Stack:** Python (FastAPI) backend, React + TypeScript frontend, PostgreSQL, Docker, GitHub Actions, Terraform on AWS, Kubernetes (k3s) with Argo CD.
 
