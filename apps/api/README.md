@@ -24,6 +24,10 @@ The API listens on <http://localhost:8000>. Interactive docs: <http://localhost:
 
 ## Checks
 
+Integration tests need the PostgreSQL container running (`docker compose up -d`). They drop and
+recreate a separate `vocab_test` database on each run; override it with `TEST_DATABASE_URL`
+(the database name must end in `_test`).
+
 ```sh
 uv run pytest
 uv run ruff check .
