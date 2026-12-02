@@ -1,0 +1,30 @@
+# Local development stack. The API and the frontend will be added in Phase 2.
+# Usage: docker compose up -d | docker compose ps | docker compose down
+name: vocab-trainer
+
+services:
+  db:
+    image: postgres:18
+    container_name: vocab-db
+    environment:
+      # Local development only: real secrets will come from Vault (Phase 7)
+      POSTGRES_USER: vocab
+      POSTGRES_PASSWORD: vocab
+      POSTGRES_DB: vocab
+    ports:
+      # Bind to localhost only so other machines on the network cannot reach the database
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Since PostgreSQL 18 the image stores data under /var/lib/postgresql/<major>/docker
+      - vocab-db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vocab -d vocab"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  vocab-db-data:
+    # Fixed, readable name (otherwise Compose prefixes it: "vocab-trainer_vocab-db-data")
+    name: vocab-db-data
