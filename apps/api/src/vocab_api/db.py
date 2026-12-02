@@ -1,5 +1,8 @@
-from sqlalchemy import create_engine
-from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from collections.abc import Iterator
+from functools import lru_cache
+
+from sqlalchemy import Engine, create_engine
+from sqlalchemy.orm import DeclarativeBase, Session
 
 from vocab_api.config import get_settings
 
@@ -8,8 +11,16 @@ class Base(DeclarativeBase):
     """Parent class of all models. Its metadata lists every table, for Alembic."""
 
 
-# The engine holds the connection pool. Created once, shared by the whole app.
-engine = create_engine(get_settings().database_url)
+@lru_cache
+def get_engine() -> Engine:
+    """The engine holds the connection pool. Created on first use, then shared.
 
-# Factory for sessions: one session per unit of work (typically per HTTP request).
-SessionLocal = sessionmaker(bind=engine)
+    Lazy creation lets tests point DATABASE_URL to the test database before any connection.
+    """
+    return create_engine(get_settings().database_url)
+
+
+def get_session() -> Iterator[Session]:
+    """FastAPI dependency: one database session per HTTP request, closed afterwards."""
+    with Session(get_engine()) as session:
+        yield session
