@@ -75,10 +75,10 @@ vocab-trainer/
 Each phase ends with a short written note in `docs/` on what was learned and what went wrong.
 
 ### Phase 0: Foundations
-- [ ] Create the repo, README, license, `.gitignore`, `.editorconfig`
+- [x] Create the repo, README, `.gitignore`, `.editorconfig`, `.gitattributes` (no license for now: all rights reserved by default)
 - [ ] Branch protection on `main`, pull requests only, even when working alone
-- [ ] Adopt Conventional Commits
-- [ ] Decide the stack above and record it as ADR 001
+- [x] Adopt Conventional Commits
+- [x] Decide the stack above and record it as [ADR 0001](docs/decisions/0001-initial-tech-stack.md)
 
 **Learn:** trunk-based workflow, PR hygiene.
 
@@ -181,10 +181,10 @@ Each phase ends with a short written note in `docs/` on what was learned and wha
 
 ## 8. Open decisions
 
-- ~~Cloud provider~~: **decided: AWS** (most in-demand skills; the plan self-hosts most tooling, so the cloud mainly provides a VM, networking, DNS and Terraform state in S3 with `use_lockfile`). Fallback if Phase 8 costs grow: Hetzner. To record in ADR 001.
+- ~~Cloud provider~~: **decided: AWS** (most in-demand skills; the plan self-hosts most tooling, so the cloud mainly provides a VM, networking, DNS and Terraform state in S3 with `use_lockfile`). Fallback if Phase 8 costs grow: Hetzner. See [ADR 0001](docs/decisions/0001-initial-tech-stack.md).
 - Domain name for HTTPS.
-- ~~Backend language~~: **decided: Python (FastAPI)**, to practice Python and run a polyglot build (npm + Python toolchains, separate images and pipelines). To record in ADR 001.
-- ~~Repository host~~: **decided: GitHub** (Actions, GHCR, Dependabot built in; portfolio visibility). To record in ADR 001.
-- ~~Scheduling algorithm~~: **decided: SM-2** for the MVP (simple pure function, easy to test); FSRS is a possible v2 upgrade. To record in ADR 001.
-- ~~IaC tool~~: **decided: Terraform** (industry standard; BSL license is fine for personal use). To record in ADR 001.
-- ~~Where business logic runs~~: **decided: backend only**, frontend is display only. Offline mode dropped (the owner always has network). To record in ADR 001.
+- ~~Backend language~~: **decided: Python (FastAPI)**, to practice Python and run a polyglot build (npm + Python toolchains, separate images and pipelines). See [ADR 0001](docs/decisions/0001-initial-tech-stack.md).
+- ~~Repository host~~: **decided: GitHub** (Actions, GHCR, Dependabot built in; portfolio visibility). See [ADR 0001](docs/decisions/0001-initial-tech-stack.md).
+- ~~Scheduling algorithm~~: **decided: SM-2** for the MVP (simple pure function, easy to test); FSRS is a possible v2 upgrade. See [ADR 0001](docs/decisions/0001-initial-tech-stack.md).
+- ~~IaC tool~~: **decided: Terraform** (industry standard; BSL license is fine for personal use). See [ADR 0001](docs/decisions/0001-initial-tech-stack.md).
+- ~~Where business logic runs~~: **decided: backend only**, frontend is display only. Offline mode dropped (the owner always has network). See [ADR 0001](docs/decisions/0001-initial-tech-stack.md).
