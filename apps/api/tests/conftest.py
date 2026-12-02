@@ -3,6 +3,8 @@
 import os
 import re
 from collections.abc import Iterator
+from dataclasses import dataclass
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -11,6 +13,7 @@ from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, make_url, text
 
+from vocab_api.clock import get_today
 from vocab_api.db import get_engine
 from vocab_api.main import app
 
@@ -41,6 +44,25 @@ def client(database_url: str) -> Iterator[TestClient]:
 
     with get_engine().begin() as connection:
         connection.execute(text("TRUNCATE cards RESTART IDENTITY"))
+
+
+@dataclass
+class FakeClock:
+    """Controls what the app sees as "today", so tests can move time forward."""
+
+    today: date
+
+    def advance(self, days: int) -> None:
+        self.today += timedelta(days=days)
+
+
+@pytest.fixture
+def clock(client: TestClient) -> Iterator[FakeClock]:
+    """Replace the app's real clock with a fake one, starting on a fixed date."""
+    fake_clock = FakeClock(today=date(2026, 1, 10))
+    app.dependency_overrides[get_today] = lambda: fake_clock.today
+    yield fake_clock
+    app.dependency_overrides.pop(get_today)
 
 
 def _recreate_database(url: str) -> None:
