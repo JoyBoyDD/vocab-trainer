@@ -5,7 +5,7 @@ from sqlalchemy import select
 
 from vocab_api import sm2
 from vocab_api.deps import SessionDep, TodayDep, get_card_or_404
-from vocab_api.models import Card
+from vocab_api.models import Card, ReviewLog
 from vocab_api.schemas import CardOut, ReviewIn
 
 router = APIRouter(tags=["reviews"])
@@ -31,6 +31,7 @@ def review_card(card_id: int, payload: ReviewIn, session: SessionDep, today: Tod
     card.interval_days = new_state.interval_days
     card.ease_factor = new_state.ease_factor
     card.due_date = today + timedelta(days=new_state.interval_days)
-    session.commit()
+    session.add(ReviewLog(card_id=card.id, grade=payload.grade, reviewed_on=today))
+    session.commit()  # card update and history row: both saved, or neither
     session.refresh(card)
     return CardOut.model_validate(card)

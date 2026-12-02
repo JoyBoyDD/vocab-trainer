@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from sqlalchemy import DateTime, Index, String, Text, func
+from sqlalchemy import DateTime, ForeignKey, Index, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from vocab_api.db import Base
@@ -34,3 +34,21 @@ class Card(Base):
             interval_days=self.interval_days,
             ease_factor=self.ease_factor,
         )
+
+
+class ReviewLog(Base):
+    """One row per review: the history used for the daily streak (and future stats)."""
+
+    __tablename__ = "review_log"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    # SET NULL: deleting a card keeps its reviews in the history, so the streak survives.
+    card_id: Mapped[int | None] = mapped_column(
+        ForeignKey("cards.id", ondelete="SET NULL"), index=True
+    )
+    grade: Mapped[int]
+    # The app's "today" (see clock.py), like due_date, so both always agree.
+    reviewed_on: Mapped[date] = mapped_column(index=True)
+    reviewed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )

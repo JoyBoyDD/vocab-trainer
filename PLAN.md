@@ -89,8 +89,9 @@ Each phase ends with a short written note in `docs/notes/phase-N.md` on what was
 - [x] PostgreSQL with migrations (Alembic), database run with `docker-compose.yml`
 - [x] Import of the sample file, backup export and import (JSON)
 - [x] API tests (unit and integration with a test database)
-- [ ] Linting, formatting and type checking (Ruff, mypy or pyright)
-- [ ] Config through environment variables, `.env.example`
+- [x] Daily streak counter, from a review history table
+- [x] Linting, formatting and type checking (Ruff, mypy)
+- [x] Config through environment variables, `.env.example`
 
 **Learn:** API design, 12-factor config, integration testing.
 
